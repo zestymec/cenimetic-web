@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS // Digital Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Canvas Layer -->
+  <canvas id="cosmos-canvas"></canvas>
+
+  <!-- Noise Overlay -->
+  <div class="noise-overlay"></div>
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- Navigation -->
+  <nav class="nav-hud" id="nav">
+    <div class="nav-logo">
+      <span class="logo-bracket">[</span>
+      <span class="logo-text">NEXUS</span>
+      <span class="logo-bracket">]</span>
+      <span class="logo-version">v4.2.1</span>
+    </div>
+    <div class="nav-links">
+      <a href="#universe" class="nav-link" data-text="UNIVERSE">UNIVERSE</a>
+      <a href="#systems" class="nav-link" data-text="SYSTEMS">SYSTEMS</a>
+      <a href="#dimensions" class="nav-link" data-text="DIMENSIONS">DIMENSIONS</a>
+      <a href="#contact" class="nav-link" data-text="CONTACT">CONTACT</a>
+    </div>
+    <div class="nav-status">
+      <span class="status-dot"></span>
+      <span class="status-text">SYS_ONLINE</span>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-grid-overlay"></div>
+
+    <!-- Floating orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-line"></span>
+        <span class="eyebrow-text">// INITIALIZING DIGITAL NEXUS //</span>
+        <span class="eyebrow-line"></span>
+      </div>
+      <h1 class="hero-title">
+        <span class="title-line line-1" data-text="ENTER THE">ENTER THE</span>
+        <span class="title-line line-2 gradient-text" data-text="DIGITAL">DIGITAL</span>
+        <span class="title-line line-3" data-text="UNIVERSE">UNIVERSE</span>
+      </h1>
+      <p class="hero-sub">A new dimension of interactive experience. Where reality dissolves into data and consciousness merges with code.</p>
+
+      <div class="hero-actions">
+        <button class="btn-primary" id="enterBtn">
+          <span class="btn-border-top"></span>
+          <span class="btn-border-right"></span>
+          <span class="btn-border-bottom"></span>
+          <span class="btn-border-left"></span>
+          <span class="btn-text">INITIATE SEQUENCE</span>
+          <span class="btn-glow"></span>
+        </button>
+        <button class="btn-ghost">
+          <span class="btn-text">LEARN MORE</span>
+          <svg viewBox="0 0 24 24" fill="none" class="btn-arrow"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <!-- HUD Stats -->
+      <div class="hud-stats">
+        <div class="hud-stat">
+          <span class="stat-value counter" data-target="9847">0</span>
+          <span class="stat-label">NODES ACTIVE</span>
+        </div>
+        <div class="hud-divider"></div>
+        <div class="hud-stat">
+          <span class="stat-value counter" data-target="342">0</span>
+          <span class="stat-label">TB PROCESSED</span>
+        </div>
+        <div class="hud-divider"></div>
+        <div class="hud-stat">
+          <span class="stat-value">∞</span>
+          <span class="stat-label">DIMENSIONS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating holographic cards -->
+    <div class="holo-cards">
+      <div class="holo-card card-1">
+        <div class="card-inner">
+          <div class="card-icon">◈</div>
+          <div class="card-label">NEURAL NET</div>
+          <div class="card-value">98.7%</div>
+          <div class="card-bar"><div class="card-fill" style="--fill:98.7%"></div></div>
+        </div>
+      </div>
+      <div class="holo-card card-2">
+        <div class="card-inner">
+          <div class="card-icon">⬡</div>
+          <div class="card-label">QUANTUM SYNC</div>
+          <div class="card-value">ACTIVE</div>
+          <div class="card-pulse"></div>
+        </div>
+      </div>
+      <div class="holo-card card-3">
+        <div class="card-inner">
+          <div class="card-icon">◎</div>
+          <div class="card-label">GRID STABILITY</div>
+          <div class="card-value">7.2 GHz</div>
+          <div class="card-bar"><div class="card-fill" style="--fill:72%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <span class="scroll-text">SCROLL TO EXPLORE</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- Universe Section -->
+  <section class="section universe-section" id="universe">
+    <div class="section-bg-grid"></div>
+
+    <div class="section-header">
+      <span class="section-tag">// 01</span>
+      <h2 class="section-title">THE <span class="gradient-text">UNIVERSE</span></h2>
+      <p class="section-sub">Explore infinite digital dimensions beyond conventional reality.</p>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-card glass-card" data-index="0">
+        <div class="feature-glow"></div>
+        <div class="feature-icon-wrap">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="feature-icon">
+            <circle cx="24" cy="24" r="20" stroke="url(#g1)" stroke-width="1.5"/>
+            <path d="M24 4 C24 4 44 14 44 24 C44 34 24 44 24 44 C24 44 4 34 4 24 C4 14 24 4 24 4Z" stroke="url(#g1)" stroke-width="1" fill="none"/>
+            <path d="M4 24 H44 M24 4 V44" stroke="url(#g1)" stroke-width="1" opacity="0.5"/>
+            <circle cx="24" cy="24" r="6" fill="url(#g1)" opacity="0.8"/>
+            <defs><linearGradient id="g1" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#00d4ff"/><stop offset="1" stop-color="#7b2fff"/></linearGradient></defs>
+          </svg>
+        </div>
+        <h3 class="feature-title">Quantum Realms</h3>
+        <p class="feature-desc">Navigate through multi-layered dimensional spaces where physics obeys new laws and consciousness expands beyond limits.</p>
+        <div class="feature-footer">
+          <span class="feature-tag">EXPLORE →</span>
+        </div>
+      </div>
+
+      <div class="feature-card glass-card" data-index="1">
+        <div class="feature-glow"></div>
+        <div class="feature-icon-wrap">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="feature-icon">
+            <polygon points="24,2 46,13 46,35 24,46 2,35 2,13" stroke="url(#g2)" stroke-width="1.5" fill="none"/>
+            <polygon points="24,10 38,17 38,31 24,38 10,31 10,17" stroke="url(#g2)" stroke-width="1" fill="none" opacity="0.6"/>
+            <circle cx="24" cy="24" r="4" fill="url(#g2)"/>
+            <defs><linearGradient id="g2" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#ff6b35"/><stop offset="1" stop-color="#ff2d7b"/></linearGradient></defs>
+          </svg>
+        </div>
+        <h3 class="feature-title">Neural Synthesis</h3>
+        <p class="feature-desc">Experience the fusion of biological and artificial intelligence — a seamless interface where thought becomes architecture.</p>
+        <div class="feature-footer">
+          <span class="feature-tag">SYNTHESIZE →</span>
+        </div>
+      </div>
+
+      <div class="feature-card glass-card" data-index="2">
+        <div class="feature-glow"></div>
+        <div class="feature-icon-wrap">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="feature-icon">
+            <rect x="4" y="4" width="18" height="18" stroke="url(#g3)" stroke-width="1.5" rx="2" fill="none"/>
+            <rect x="26" y="4" width="18" height="18" stroke="url(#g3)" stroke-width="1.5" rx="2" fill="none"/>
+            <rect x="4" y="26" width="18" height="18" stroke="url(#g3)" stroke-width="1.5" rx="2" fill="none"/>
+            <rect x="26" y="26" width="18" height="18" stroke="url(#g3)" stroke-width="1" rx="2" fill="url(#g3)" opacity="0.3"/>
+            <defs><linearGradient id="g3" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#00ff88"/><stop offset="1" stop-color="#00d4ff"/></linearGradient></defs>
+          </svg>
+        </div>
+        <h3 class="feature-title">Data Weaving</h3>
+        <p class="feature-desc">Manipulate raw data streams like fabric — weaving new realities from petabytes of structured and unstructured information.</p>
+        <div class="feature-footer">
+          <span class="feature-tag">WEAVE →</span>
+        </div>
+      </div>
+
+      <div class="feature-card glass-card wide-card" data-index="3">
+        <div class="feature-glow"></div>
+        <div class="wide-card-content">
+          <div>
+            <h3 class="feature-title">Immersive Dimensions</h3>
+            <p class="feature-desc">Step beyond flatspace into volumetric environments. Spatial computing meets artistic expression in an infinite canvas of experience.</p>
+            <div class="feature-footer">
+              <span class="feature-tag">ENTER DIMENSION →</span>
+            </div>
+          </div>
+          <div class="wide-card-visual">
+            <div class="rotating-cube">
+              <div class="cube-face front"></div>
+              <div class="cube-face back"></div>
+              <div class="cube-face left"></div>
+              <div class="cube-face right"></div>
+              <div class="cube-face top"></div>
+              <div class="cube-face bottom"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Systems Section -->
+  <section class="section systems-section" id="systems">
+    <div class="glitch-bar"></div>
+
+    <div class="section-header">
+      <span class="section-tag">// 02</span>
+      <h2 class="section-title">CORE <span class="gradient-text-2">SYSTEMS</span></h2>
+      <p class="section-sub">The architecture powering the next generation of digital consciousness.</p>
+    </div>
+
+    <div class="systems-layout">
+      <div class="systems-terminal">
+        <div class="terminal-header">
+          <span class="terminal-dot red"></span>
+          <span class="terminal-dot yellow"></span>
+          <span class="terminal-dot green"></span>
+          <span class="terminal-title">NEXUS_CORE // terminal</span>
+        </div>
+        <div class="terminal-body" id="terminalBody">
+          <div class="term-line"><span class="term-prompt">$</span> <span class="term-cmd">init nexus_protocol --v4</span></div>
+          <div class="term-line out"><span class="term-out">Initializing quantum mesh...</span></div>
+          <div class="term-line out"><span class="term-out">Loading neural frameworks... <span class="ok">OK</span></span></div>
+          <div class="term-line out"><span class="term-out">Calibrating particle grid... <span class="ok">OK</span></span></div>
+          <div class="term-line out"><span class="term-out">Establishing dimensional links...</span></div>
+          <div class="term-line out"><span class="term-out dim">■■■■■■■■■■ 100%</span></div>
+          <div class="term-line"><span class="term-prompt">$</span> <span class="term-cmd">status --all</span></div>
+          <div class="term-line out success"><span class="term-out">[ ✓ ] NEXUS ONLINE — All systems nominal</span></div>
+          <div class="term-line"><span class="term-prompt">$</span> <span class="term-cursor">_</span></div>
+        </div>
+      </div>
+
+      <div class="systems-stats">
+        <div class="sys-stat-row" data-delay="0">
+          <div class="sys-stat-label">
+            <span class="sys-icon">◈</span>
+            <span>QUANTUM PROCESSOR</span>
+          </div>
+          <div class="sys-bar-wrap">
+            <div class="sys-bar"><div class="sys-bar-fill" style="--w:94%"></div></div>
+            <span class="sys-val">94%</span>
+          </div>
+        </div>
+        <div class="sys-stat-row" data-delay="100">
+          <div class="sys-stat-label">
+            <span class="sys-icon">⬡</span>
+            <span>NEURAL BANDWIDTH</span>
+          </div>
+          <div class="sys-bar-wrap">
+            <div class="sys-bar"><div class="sys-bar-fill" style="--w:78%"></div></div>
+            <span class="sys-val">78%</span>
+          </div>
+        </div>
+        <div class="sys-stat-row" data-delay="200">
+          <div class="sys-stat-label">
+            <span class="sys-icon">◎</span>
+            <span>DIMENSION STABILITY</span>
+          </div>
+          <div class="sys-bar-wrap">
+            <div class="sys-bar"><div class="sys-bar-fill" style="--w:87%"></div></div>
+            <span class="sys-val">87%</span>
+          </div>
+        </div>
+        <div class="sys-stat-row" data-delay="300">
+          <div class="sys-stat-label">
+            <span class="sys-icon">△</span>
+            <span>PARTICLE INTEGRITY</span>
+          </div>
+          <div class="sys-bar-wrap">
+            <div class="sys-bar"><div class="sys-bar-fill" style="--w:99%"></div></div>
+            <span class="sys-val">99%</span>
+          </div>
+        </div>
+        <div class="sys-stat-row" data-delay="400">
+          <div class="sys-stat-label">
+            <span class="sys-icon">◆</span>
+            <span>HOLOGRAPHIC SYNC</span>
+          </div>
+          <div class="sys-bar-wrap">
+            <div class="sys-bar"><div class="sys-bar-fill" style="--w:65%"></div></div>
+            <span class="sys-val">65%</span>
+          </div>
+        </div>
+
+        <div class="sys-alerts">
+          <div class="alert-item">
+            <span class="alert-dot cyan"></span>
+            <span class="alert-text">Dimensional rift detected at sector 7G</span>
+            <span class="alert-time">00:04:21</span>
+          </div>
+          <div class="alert-item">
+            <span class="alert-dot green"></span>
+            <span class="alert-text">Quantum entanglement established</span>
+            <span class="alert-time">00:03:44</span>
+          </div>
+          <div class="alert-item">
+            <span class="alert-dot yellow"></span>
+            <span class="alert-text">Neural bandwidth optimization running</span>
+            <span class="alert-time">00:02:17</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dimensions Section -->
+  <section class="section dimensions-section" id="dimensions">
+    <div class="section-header">
+      <span class="section-tag">// 03</span>
+      <h2 class="section-title">EXPLORE <span class="gradient-text-3">DIMENSIONS</span></h2>
+      <p class="section-sub">Each dimension holds unique laws, aesthetics and possibilities.</p>
+    </div>
+
+    <div class="dimensions-grid">
+      <div class="dim-card" data-dim="ALPHA">
+        <div class="dim-bg dim-bg-1"></div>
+        <div class="dim-content">
+          <span class="dim-label">DIMENSION ALPHA</span>
+          <h3 class="dim-title">The Void</h3>
+          <p class="dim-desc">Pure darkness where light bends. Matter becomes thought.</p>
+          <button class="dim-btn">ACCESS</button>
+        </div>
+        <div class="dim-particles"></div>
+      </div>
+
+      <div class="dim-card" data-dim="BETA">
+        <div class="dim-bg dim-bg-2"></div>
+        <div class="dim-content">
+          <span class="dim-label">DIMENSION BETA</span>
+          <h3 class="dim-title">Crystal Grid</h3>
+          <p class="dim-desc">Infinite lattice of data crystals humming with compressed information.</p>
+          <button class="dim-btn">ACCESS</button>
+        </div>
+        <div class="dim-particles"></div>
+      </div>
+
+      <div class="dim-card" data-dim="GAMMA">
+        <div class="dim-bg dim-bg-3"></div>
+        <div class="dim-content">
+          <span class="dim-label">DIMENSION GAMMA</span>
+          <h3 class="dim-title">Plasma Sea</h3>
+          <p class="dim-desc">Fluid dynamics of superheated consciousness flowing in eternal currents.</p>
+          <button class="dim-btn">ACCESS</button>
+        </div>
+        <div class="dim-particles"></div>
+      </div>
+
+      <div class="dim-card" data-dim="OMEGA">
+        <div class="dim-bg dim-bg-4"></div>
+        <div class="dim-content">
+          <span class="dim-label">DIMENSION OMEGA</span>
+          <h3 class="dim-title">The Nexus Core</h3>
+          <p class="dim-desc">The heart of all realities. Where the digital multiverse converges.</p>
+          <button class="dim-btn">ACCESS</button>
+        </div>
+        <div class="dim-particles"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / CTA -->
+  <section class="section contact-section" id="contact">
+    <div class="contact-bg-effect"></div>
+
+    <div class="contact-inner glass-card">
+      <div class="contact-tag">// INITIATE CONNECTION</div>
+      <h2 class="contact-title">Ready to <span class="gradient-text">Cross the Threshold?</span></h2>
+      <p class="contact-sub">Join thousands of pioneers already navigating the digital frontier. Your new reality awaits initialization.</p>
+
+      <form class="contact-form" onsubmit="handleFormSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">DESIGNATION</label>
+            <input type="text" class="form-input" placeholder="Enter your name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">SIGNAL ADDRESS</label>
+            <input type="email" class="form-input" placeholder="your@signal.net" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">TRANSMISSION</label>
+          <textarea class="form-input form-textarea" placeholder="Describe your mission parameters..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary full-width">
+          <span class="btn-border-top"></span>
+          <span class="btn-border-right"></span>
+          <span class="btn-border-bottom"></span>
+          <span class="btn-border-left"></span>
+          <span class="btn-text">TRANSMIT MESSAGE</span>
+          <span class="btn-glow"></span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span class="logo-bracket">[</span>
+          <span class="logo-text">NEXUS</span>
+          <span class="logo-bracket">]</span>
+        </div>
+        <p class="footer-tagline">Redefining the boundaries of digital reality since 2024.</p>
+        <div class="footer-socials">
+          <span class="social-link">X</span>
+          <span class="social-link">IN</span>
+          <span class="social-link">GH</span>
+          <span class="social-link">DC</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">SYSTEMS</h4>
+        <a class="footer-link">Quantum Core</a>
+        <a class="footer-link">Neural Mesh</a>
+        <a class="footer-link">Particle Grid</a>
+        <a class="footer-link">Dimensional API</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">DIMENSIONS</h4>
+        <a class="footer-link">Alpha Void</a>
+        <a class="footer-link">Beta Crystal</a>
+        <a class="footer-link">Gamma Plasma</a>
+        <a class="footer-link">Omega Nexus</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">PROTOCOL</h4>
+        <a class="footer-link">Documentation</a>
+        <a class="footer-link">Security</a>
+        <a class="footer-link">Privacy Matrix</a>
+        <a class="footer-link">Terms of Reality</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 NEXUS CORPORATION. ALL DIMENSIONS RESERVED.</span>
+      <span class="footer-version">BUILD_4.2.1 // STABLE</span>
+    </div>
+  </footer>
+
+  <!-- Loading Screen -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">
+        <span class="logo-bracket">[</span>
+        <span class="logo-text loader-title">NEXUS</span>
+        <span class="logo-bracket">]</span>
+      </div>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar" id="loaderBar"></div>
+      </div>
+      <div class="loader-status" id="loaderStatus">INITIALIZING...</div>
+    </div>
+  </div>
+
+  <!-- Modal Overlay -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box glass-card">
+      <div class="modal-tag">// SEQUENCE INITIATED</div>
+      <h3 class="modal-title">Welcome to <span class="gradient-text">NEXUS</span></h3>
+      <p class="modal-text">Your consciousness is now synchronized with the digital universe. Prepare for an experience beyond conventional reality.</p>
+      <button class="btn-primary" onclick="closeModal()">
+        <span class="btn-border-top"></span><span class="btn-border-right"></span>
+        <span class="btn-border-bottom"></span><span class="btn-border-left"></span>
+        <span class="btn-text">ENTER NOW</span>
+        <span class="btn-glow"></span>
+      </button>
+    </div>
+  </div>
+
+  <script src="js/particles.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
